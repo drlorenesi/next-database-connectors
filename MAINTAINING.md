@@ -4,20 +4,20 @@ This guide is for **maintainers**: people who change this repository and publish
 
 ## Who needs what
 
-| Path                                         | For         | What it is                                                                                     |
-| :------------------------------------------- | :---------- | :--------------------------------------------------------------------------------------------- |
-| `README.md`                                  | Users       | The setup guide and architecture blueprint                                                     |
-| `kit/`                                       | Users       | Files downloaded into a new app. Mirrors the app's root: each path here is its path in the app |
-| `merge/`                                     | Users       | Files the scaffold already has (`AGENTS.md`, `next.config.ts`, `package.json`), merged by hand |
-| `LICENSE.txt`                                | Both        | MIT license                                                                                    |
-| `MAINTAINING.md`                             | Maintainers | This guide                                                                                     |
-| `AGENTS.md`, `CLAUDE.md`                     | Maintainers | Rules for AI agents working **on this repo**. Not the app's rules: those are `merge/AGENTS.md` and `kit/CLAUDE.md` |
-| `package.json`, `package-lock.json`          | Maintainers | Dependencies and npm scripts for checking the kit. `version` is the kit's version              |
-| `tsconfig.json`, `vitest.config.ts`          | Maintainers | Type-check and test the kit from the repo root (`@/` = `kit/`)                                  |
-| `tests/`                                     | Maintainers | Unit tests for the `kit/lib` modules (Vitest, drivers mocked). Not shipped: apps use `npm run db:check` |
-| `docs/db-modules/`                           | Maintainers | Design notes and per-driver testing reports. The README and `kit/lib/db/postgres.ts` link to them on GitHub |
-| `.github/workflows/release.yml`              | Maintainers | Publishes a GitHub release when a version tag is pushed                                         |
-| `.env.local` (not committed)                 | Maintainers | Optional database credentials for running the `db:*` scripts against real servers              |
+| Path                                | For         | What it is                                                                                                         |
+| :---------------------------------- | :---------- | :----------------------------------------------------------------------------------------------------------------- |
+| `README.md`                         | Users       | The setup guide and architecture blueprint                                                                         |
+| `kit/`                              | Users       | Files downloaded into a new app. Mirrors the app's root: each path here is its path in the app                     |
+| `merge/`                            | Users       | Files the scaffold already has (`AGENTS.md`, `next.config.ts`, `package.json`), merged by hand                     |
+| `LICENSE.txt`                       | Both        | MIT license                                                                                                        |
+| `MAINTAINING.md`                    | Maintainers | This guide                                                                                                         |
+| `AGENTS.md`, `CLAUDE.md`            | Maintainers | Rules for AI agents working **on this repo**. Not the app's rules: those are `merge/AGENTS.md` and `kit/CLAUDE.md` |
+| `package.json`, `package-lock.json` | Maintainers | Dependencies and npm scripts for checking the kit. `version` is the kit's version                                  |
+| `tsconfig.json`, `vitest.config.ts` | Maintainers | Type-check and test the kit from the repo root (`@/` = `kit/`)                                                     |
+| `tests/`                            | Maintainers | Unit tests for the `kit/lib` modules (Vitest, drivers mocked). Not shipped: apps use `npm run db:check`            |
+| `docs/db-modules/`                  | Maintainers | Design notes and per-driver testing reports. The README and `kit/lib/db/postgres.ts` link to them on GitHub        |
+| `.github/workflows/release.yml`     | Maintainers | Publishes a GitHub release when a version tag is pushed                                                            |
+| `.env.local` (not committed)        | Maintainers | Optional database credentials for running the `db:*` scripts against real servers                                  |
 
 Users download only `kit/` and `merge/`, either with `giget` or as the release zip. Keep anything maintainer-only out of those two folders, and out of the README.
 
@@ -62,8 +62,7 @@ git push
 
 # 3. Create the tag on the commit you just pushed, then upload the tag.
 #    Commits and tags are pushed separately: `git push` alone doesn't send tags.
-git tag v1.1.0
-git push origin v1.1.0
+git tag v1.1.0 && git push origin v1.1.0
 ```
 
 Follow the workflow in the repository's **Actions** tab. If a check fails, no release is published. Fix the problem, delete the tag (`git tag -d v1.1.0 && git push origin :refs/tags/v1.1.0`), and tag the fixed commit.

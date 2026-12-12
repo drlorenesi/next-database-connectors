@@ -71,16 +71,16 @@ Not covered by the kit, and worth doing before going live:
 
 ### Tech stack
 
-| Layer                | Technology                                                                            | Hosting / provider                                       | Agent integration                                                      |
-| :------------------- | :------------------------------------------------------------------------------------ | :------------------------------------------------------- | :--------------------------------------------------------------------- |
-| Framework            | Next.js 16.4 (App Router, RSC), React 19.3                                            | Node.js runtime (container, VM, or Vercel Fluid compute) | Version-matched docs via the `AGENTS.md` block that `next dev` manages |
-| UI & styling         | shadcn/ui (`base-mira` style, on Base UI), Tailwind CSS v4, lucide-react, next-themes | Local component registry                                 | Official shadcn **skill**; semantic CSS tokens                         |
-| Forms                | Zod v4 + react-hook-form + next-safe-action                                           | n/a                                                      | next-safe-action **skills** + the kit's `server-action-form` skill     |
+| Layer                | Technology                                                                            | Hosting / provider                                       | Agent integration                                                                          |
+| :------------------- | :------------------------------------------------------------------------------------ | :------------------------------------------------------- | :----------------------------------------------------------------------------------------- |
+| Framework            | Next.js 16.4 (App Router, RSC), React 19.3                                            | Node.js runtime (container, VM, or Vercel Fluid compute) | Version-matched docs via the `AGENTS.md` block that `next dev` manages                     |
+| UI & styling         | shadcn/ui (`base-mira` style, on Base UI), Tailwind CSS v4, lucide-react, next-themes | Local component registry                                 | Official shadcn **skill**; semantic CSS tokens                                             |
+| Forms                | Zod v4 + react-hook-form + next-safe-action                                           | n/a                                                      | next-safe-action **skills** + the kit's `server-action-form` skill                         |
 | Authentication       | Better Auth                                                                           | Neon Postgres (direct endpoint)                          | Better Auth **skills**. Isolated: no MCP; `npm run db:check-postgres` or `psql` for checks |
-| Business data        | Raw SQL via `mysql2` / `mssql`                                                        | Railway MySQL and/or local SQL Server                    | Kit's `db-query` **skill**; optional read-only database **MCP**        |
-| Compilation checks   | Next.js dev server (`/_next/mcp`)                                                     | Local (`next dev`)                                       | Used by the `next-dev-loop` skill; optional Next.js DevTools **MCP**   |
-| Runtime verification | agent-browser + `next-dev-loop`                                                       | Local (global npm install)                               | The agent drives a real browser: DOM, console, network, React tree     |
-| Tooling              | TypeScript, ESLint, Prettier (Tailwind class sorting)                                 | Local                                                    | `npm run typecheck`, `lint` after each change; `db:check` for the databases |
+| Business data        | Raw SQL via `mysql2` / `mssql`                                                        | Railway MySQL and/or local SQL Server                    | Kit's `db-query` **skill**; optional read-only database **MCP**                            |
+| Compilation checks   | Next.js dev server (`/_next/mcp`)                                                     | Local (`next dev`)                                       | Used by the `next-dev-loop` skill; optional Next.js DevTools **MCP**                       |
+| Runtime verification | agent-browser + `next-dev-loop`                                                       | Local (global npm install)                               | The agent drives a real browser: DOM, console, network, React tree                         |
+| Tooling              | TypeScript, ESLint, Prettier (Tailwind class sorting)                                 | Local                                                    | `npm run typecheck`, `lint` after each change; `db:check` for the databases                |
 
 ### Project structure
 
@@ -118,13 +118,13 @@ App code imports with the `@/` alias, e.g. `@/components/ui/button`. Server code
 
 Page URLs are Spanish, ASCII and kebab-case. `ñ` becomes `n` and accents are dropped, as in `contrasena`. The auth pages live in `app/(auth)/`:
 
-| Route                               | Page                                     | Reached from                                                          |
-| :---------------------------------- | :--------------------------------------- | :-------------------------------------------------------------------- |
-| `/iniciar-sesion`                   | Sign in                                  | Guards in protected pages: `redirect("/iniciar-sesion")`              |
-| `/registro`                         | Self-registration (allowlisted domains)  | Link from `/iniciar-sesion`                                           |
-| `/verificar-correo?token=…`         | Confirms the email address               | Verification email (`sendVerificationEmail` in `lib/auth.ts`)         |
-| `/recuperar-contrasena`             | Asks for a password-reset email          | "¿Olvidaste tu contraseña?" link on `/iniciar-sesion`                 |
-| `/restablecer-contrasena?token=…`   | Sets a new password                      | Password-reset email (`sendResetPassword` in `lib/auth.ts`)           |
+| Route                             | Page                                    | Reached from                                                  |
+| :-------------------------------- | :-------------------------------------- | :------------------------------------------------------------ |
+| `/iniciar-sesion`                 | Sign in                                 | Guards in protected pages: `redirect("/iniciar-sesion")`      |
+| `/registro`                       | Self-registration (allowlisted domains) | Link from `/iniciar-sesion`                                   |
+| `/verificar-correo?token=…`       | Confirms the email address              | Verification email (`sendVerificationEmail` in `lib/auth.ts`) |
+| `/recuperar-contrasena`           | Asks for a password-reset email         | "¿Olvidaste tu contraseña?" link on `/iniciar-sesion`         |
+| `/restablecer-contrasena?token=…` | Sets a new password                     | Password-reset email (`sendResetPassword` in `lib/auth.ts`)   |
 
 - **The email links are built in `lib/auth.ts`**, from `NEXT_PUBLIC_APP_URL`, the page path and the token. If you rename `verificar-correo` or `restablecer-contrasena`, change the link there too, or the emails will point to a 404.
 - **`/verificar-correo`** reads `token` and calls `authClient.verifyEmail({ query: { token } })`. Auto sign-in is off, so on success it links to `/iniciar-sesion`.
@@ -193,22 +193,23 @@ kit/
 
 **`merge/`** holds the files a fresh scaffold already has. Merge each one by hand:
 
-| File                   | What to do with it                                                                                  |
-| :--------------------- | :-------------------------------------------------------------------------------------------------- |
-| `merge/AGENTS.md`      | Append to the app's `AGENTS.md`, below the block `next dev` manages ([Section 5](#5-root-context-agentsmd-and-claudemd)) |
+| File                   | What to do with it                                                                                                                           |
+| :--------------------- | :------------------------------------------------------------------------------------------------------------------------------------------- |
+| `merge/AGENTS.md`      | Append to the app's `AGENTS.md`, below the block `next dev` manages ([Section 5](#5-root-context-agentsmd-and-claudemd))                     |
 | `merge/next.config.ts` | Replace the scaffold's `next.config.ts`, or merge it if the scaffold set options: security headers, `X-Robots-Tag`, `poweredByHeader: false` |
-| `merge/package.json`   | Add its `type`, `engines` and `scripts` to the app's `package.json`                                  |
+| `merge/package.json`   | Add its `type`, `engines` and `scripts` to the app's `package.json`                                                                          |
 
 ### Only using some of the databases
 
 Postgres is required, because Better Auth runs on it. MySQL and SQL Server are optional. After downloading the kit, delete the files for any business database you don't use, and skip its npm packages in setup step 3:
 
-| Database   | Files to delete                               | npm packages to skip    |
-| :--------- | :-------------------------------------------- | :---------------------- |
-| MySQL      | `lib/db/mysql.ts`, `scripts/check-mysql.ts`   | `mysql2`                |
-| SQL Server | `lib/db/mssql.ts`, `scripts/check-mssql.ts`   | `mssql`, `@types/mssql` |
+| Database   | Files to delete                             | npm packages to skip    |
+| :--------- | :------------------------------------------ | :---------------------- |
+| MySQL      | `lib/db/mysql.ts`, `scripts/check-mysql.ts` | `mysql2`                |
+| SQL Server | `lib/db/mssql.ts`, `scripts/check-mssql.ts` | `mssql`, `@types/mssql` |
 
 Then remove that database's:
+
 - `MYSQL_*` / `MSSQL_*` section from `.env.example` and `.env.local`;
 - entry in the `CHECKS` list in `scripts/check-db.ts`;
 - `db:check-mysql` / `db:check-mssql` script in `package.json`;
@@ -273,13 +274,13 @@ Step 5 uses [giget](https://github.com/unjs/giget), a small tool that downloads 
 npx giget@latest gh:drlorenesi/next-ai-agent-setup/kit#v1.0.0 . --force
 ```
 
-| Part                                  | Meaning                                                                                                          |
-| :------------------------------------ | :--------------------------------------------------------------------------------------------------------------- |
-| `gh:drlorenesi/next-ai-agent-setup`   | The GitHub repository (`gh:` = GitHub, then owner/repository)                                                     |
-| `/kit`                                | Only this folder of the repository                                                                               |
-| `#v1.0.0`                             | Which version: a release tag. `#main` gets the latest, unreleased state                                           |
-| `.`                                   | Where to put the files: the current folder, i.e. the project root                                                 |
-| `--force`                             | Allow a folder that isn't empty. Files from the kit are added; files already there that the kit doesn't have are kept |
+| Part                                | Meaning                                                                                                               |
+| :---------------------------------- | :-------------------------------------------------------------------------------------------------------------------- |
+| `gh:drlorenesi/next-ai-agent-setup` | The GitHub repository (`gh:` = GitHub, then owner/repository)                                                         |
+| `/kit`                              | Only this folder of the repository                                                                                    |
+| `#v1.0.0`                           | Which version: a release tag. `#main` gets the latest, unreleased state                                               |
+| `.`                                 | Where to put the files: the current folder, i.e. the project root                                                     |
+| `--force`                           | Allow a folder that isn't empty. Files from the kit are added; files already there that the kit doesn't have are kept |
 
 The second command downloads `merge/` the same way into a new `.kit-merge` folder. That folder doesn't exist yet, so it needs no `--force`. You merge its files by hand in step 6 and then delete it.
 
@@ -388,9 +389,10 @@ Install the skills in group A for every project, add group B only when its trigg
 # changes imports and APIs) and installed components.
 npx skills add shadcn/ui
 
-# Prerequisite for next-dev-loop: agent-browser v0.27+
-# (v0.27 adds React DevTools introspection: tree, inspect, renders, suspense.)
-npm install -g agent-browser@^0.27
+# Prerequisite for next-dev-loop: agent-browser
+# https://www.npmjs.com/package/agent-browser
+npm install -g agent-browser
+agent-browser install           # download Chrome for Testing (first time only)
 
 # next-dev-loop: the core runtime-verification workflow. The agent drives the
 # browser, reads the console, follows network requests and inspects the React
@@ -469,13 +471,13 @@ description: Write SQL against the app's databases using the lib/db modules ... 
 
 **The default is no MCP servers.** Skills, the bundled Next.js docs, the CLI and the `db:check` scripts cover day-to-day work. Add a server only when the agent keeps needing live data that those can't give it, and remove it again when that phase is over.
 
-| Server                | Add it when                                                                            | Default           |
-| :-------------------- | :------------------------------------------------------------------------------------- | :---------------- |
-| Read-only business DB | The agent writes queries against tables it hasn't seen and keeps guessing column names | Not installed     |
-| Next.js DevTools      | You want quick compile checks _outside_ the `next-dev-loop` skill                      | Not installed     |
-| shadcn                | Temporarily, during UI-heavy phases with a lot of component shopping                   | Not installed     |
-| Neon                  | Practically never; see below                                                           | **Don't install** |
-| Better Auth docs      | Rarely: the Better Auth skills cover conventions, and `better-auth.com/llms.txt` covers lookups | Not installed |
+| Server                | Add it when                                                                                     | Default           |
+| :-------------------- | :---------------------------------------------------------------------------------------------- | :---------------- |
+| Read-only business DB | The agent writes queries against tables it hasn't seen and keeps guessing column names          | Not installed     |
+| Next.js DevTools      | You want quick compile checks _outside_ the `next-dev-loop` skill                               | Not installed     |
+| shadcn                | Temporarily, during UI-heavy phases with a lot of component shopping                            | Not installed     |
+| Neon                  | Practically never; see below                                                                    | **Don't install** |
+| Better Auth docs      | Rarely: the Better Auth skills cover conventions, and `better-auth.com/llms.txt` covers lookups | Not installed     |
 
 ### Business database (MySQL / SQL Server), read-only
 
@@ -567,10 +569,10 @@ How this fits the agent workflow:
 
 Your app gets **smoke checks**: scripts that connect to your real databases and confirm each `lib/db` module works against them.
 
-| Command                                            | Checks                                                                                                                       |
-| :------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------- |
-| `npm run db:check`                                 | Every database configured in `.env.local`; skips the rest                                                                    |
-| `npm run db:check-postgres` (`-mysql`, `-mssql`)   | One database: connectivity, server version, BIGINT precision, session timeouts and app name, pool concurrency, acquire timeout |
+| Command                                          | Checks                                                                                                                         |
+| :----------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------- |
+| `npm run db:check`                               | Every database configured in `.env.local`; skips the rest                                                                      |
+| `npm run db:check-postgres` (`-mysql`, `-mssql`) | One database: connectivity, server version, BIGINT precision, session timeouts and app name, pool concurrency, acquire timeout |
 
 - Run `npm run db:check` on a new machine, after changing `.env.local`, after changing anything in `lib/db/`, or before debugging "the query is broken", because the cause is often the connection.
 - Each check exits non-zero on failure and prints a hint for common errors: refused connection, bad credentials, untrusted certificate, wrong Neon endpoint.
