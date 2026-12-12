@@ -243,8 +243,8 @@ npm run dev
 
 # 5. Download the kit into the project root (adds files, overwrites none of
 #    the scaffold's), and the merge files into a temporary folder
-npx giget@latest gh:drlorenesi/next-ai-agent-setup/kit#v1.0.0 . --force
-npx giget@latest gh:drlorenesi/next-ai-agent-setup/merge#v1.0.0 .kit-merge
+npx giget@latest gh:drlorenesi/next-database-connectors/kit#v1.0.0 . --force
+npx giget@latest gh:drlorenesi/next-database-connectors/merge#v1.0.0 .kit-merge
 
 # 6. Merge (see "What this kit contains"), then remove the temporary folder
 cat .kit-merge/AGENTS.md >> AGENTS.md
@@ -271,12 +271,12 @@ git push -u origin main
 Step 5 uses [giget](https://github.com/unjs/giget), a small tool that downloads one folder of a GitHub repository without cloning it: no `.git` folder and no history, only the files. `npx giget@latest` runs it without installing anything. Here's what each part of the first command does:
 
 ```bash
-npx giget@latest gh:drlorenesi/next-ai-agent-setup/kit#v1.0.0 . --force
+npx giget@latest gh:drlorenesi/next-database-connectors/kit#v1.0.0 . --force
 ```
 
 | Part                                | Meaning                                                                                                               |
 | :---------------------------------- | :-------------------------------------------------------------------------------------------------------------------- |
-| `gh:drlorenesi/next-ai-agent-setup` | The GitHub repository (`gh:` = GitHub, then owner/repository)                                                         |
+| `gh:drlorenesi/next-database-connectors` | The GitHub repository (`gh:` = GitHub, then owner/repository)                                                         |
 | `/kit`                              | Only this folder of the repository                                                                                    |
 | `#v1.0.0`                           | Which version: a release tag. `#main` gets the latest, unreleased state                                               |
 | `.`                                 | Where to put the files: the current folder, i.e. the project root                                                     |
@@ -285,8 +285,8 @@ npx giget@latest gh:drlorenesi/next-ai-agent-setup/kit#v1.0.0 . --force
 The second command downloads `merge/` the same way into a new `.kit-merge` folder. That folder doesn't exist yet, so it needs no `--force`. You merge its files by hand in step 6 and then delete it.
 
 - **Why a version tag?** Pinning `#v1.0.0` gives you the kit exactly as these instructions describe it, even if the repository changes later. The README on GitHub always shows the latest version number to use.
-- **Without giget**, clone the repository next to the project and copy instead: `cp -R ../next-ai-agent-setup/kit/. .`. The merge files are in `../next-ai-agent-setup/merge/`.
-- **As a zip:** each [release](https://github.com/drlorenesi/next-ai-agent-setup/releases) also has a `next-ai-agent-setup-<version>.zip` with both folders, for downloading by hand.
+- **Without giget**, clone the repository next to the project and copy instead: `cp -R ../next-database-connectors/kit/. .`. The merge files are in `../next-database-connectors/merge/`.
+- **As a zip:** each [release](https://github.com/drlorenesi/next-database-connectors/releases) also has a `next-database-connectors-<version>.zip` with both folders, for downloading by hand.
 
 Upgrade notes:
 

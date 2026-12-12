@@ -1,4 +1,4 @@
-# next-ai-agent-setup
+# next-database-connectors
 
 This repo is a **kit**, not an app: an architecture blueprint plus drop-in files that are copied into a new Next.js app. It has two audiences, kept in separate files:
 - **Users** set up an app: `README.md`, `kit/`, `merge/`.

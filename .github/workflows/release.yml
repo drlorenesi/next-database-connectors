@@ -36,11 +36,11 @@ jobs:
           npm test
 
       - name: Build the zip
-        run: zip -r "next-ai-agent-setup-$GITHUB_REF_NAME.zip" kit merge README.md LICENSE.txt
+        run: zip -r "next-database-connectors-$GITHUB_REF_NAME.zip" kit merge README.md LICENSE.txt
 
       - name: Create the release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" "next-ai-agent-setup-$GITHUB_REF_NAME.zip" \
+          gh release create "$GITHUB_REF_NAME" "next-database-connectors-$GITHUB_REF_NAME.zip" \
             --title "$GITHUB_REF_NAME" --generate-notes

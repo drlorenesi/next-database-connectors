@@ -1,4 +1,4 @@
-# Maintaining next-ai-agent-setup
+# Maintaining next-database-connectors
 
 This guide is for **maintainers**: people who change this repository and publish new versions of the kit. If you're setting up a new app, you only need [README.md](README.md).
 
@@ -71,7 +71,7 @@ Then check the download works the way users will run it:
 
 ```bash
 cd "$(mktemp -d)"
-npx giget@latest gh:drlorenesi/next-ai-agent-setup/kit#v1.1.0 . --force
+npx giget@latest gh:drlorenesi/next-database-connectors/kit#v1.1.0 . --force
 ls -A    # expect .claude/, .env.example, app/, db/, lib/, scripts/, CLAUDE.md
 ```
 
